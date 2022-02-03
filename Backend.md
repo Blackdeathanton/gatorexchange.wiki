@@ -199,7 +199,7 @@ The GatorExchange Backend provides APIs for creating and reading questions that 
 ```
 | Parameter | Explanation |
 --- | ---
-"id" | ID assigned to the question
+"id" | ID of the question requested
 "answers" | Answers provided for the question
 "author" | Name of the question's author
 "body" | Explanation of the question
