@@ -31,7 +31,7 @@ The GatorExchange Backend provides APIs for creating and reading questions that 
 
 ```json
 {
-    "id": "Question ID"
+    "_id": "Question ID"
 }
 ```
 
@@ -81,7 +81,7 @@ The GatorExchange Backend provides APIs for creating and reading questions that 
 
 ```json
 {
-    "id": "Question ID",
+    "_id": "Question ID",
     "answers": ["List of Answers"],
     "author": "Author Name",
     "body": "Question body",
@@ -138,7 +138,7 @@ The GatorExchange Backend provides APIs for creating and reading questions that 
 ```
 | Parameter | Explanation |
 --- | ---
-"id" | ID assigned to the question
+"_id" | ID assigned to the question
 "answers" | Answers provided for the question
 "author" | Name of the question's author
 "body" | Explanation of the question
@@ -161,7 +161,7 @@ The GatorExchange Backend provides APIs for creating and reading questions that 
 
 ```json
 {
-    "id": "ID from the GET request",
+    "_id": "ID from the GET request",
     "answers": ["List of Answers"],
     "author": "Author Name",
     "body": "Question body",
@@ -199,7 +199,7 @@ The GatorExchange Backend provides APIs for creating and reading questions that 
 ```
 | Parameter | Explanation |
 --- | ---
-"id" | ID of the question requested
+"_id" | ID of the question requested
 "answers" | Answers provided for the question
 "author" | Name of the question's author
 "body" | Explanation of the question
