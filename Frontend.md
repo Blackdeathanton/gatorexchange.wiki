@@ -12,11 +12,17 @@ The GatorExchange Frontend provides the following features to the users:
 ### Questions List
 The main page of the GatorExchange application is the `questions list view` page which has all the questions listed as a card. Each `question card` will show the title of the question, a glimpse of the question description, the number of answers available for the question, number of views, upvote and downvote count. The questions list view page also has a button in the right top corner for users to post/ask their question to the GatorExchange community. 
 
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/frontend/all-questions.gif)
+
 ### Ask a question
 Once a user clicks on the ask question button in the list view page of the application, the user will be navigated to the add question page. In the ask question page, users will be provided with the option to `post questions` in the format of question title, question body/description and associated tags.
 
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/frontend/ask-question.gif)
+
 ### View question 
 In order to view a particular question and its associated answers, users have to click on the desired question card in the list view page. This will navigate the user to the `question answer` page which will have the question title, entire question description, answers from other users along with the upvote and downvote for each answer, comments along with the option to add a comment.
+
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/frontend/question-answer.gif)
 
 ### Header section
 The header section consists of a topbar with the `GatorExchange logo` which allows navigation to home page. The topbar also provides an option to search questions and answers through a `search bar`.
