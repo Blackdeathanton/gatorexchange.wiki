@@ -72,6 +72,16 @@ The GatorExchange Backend provides APIs for creating and reading questions that 
 "downvotes" | Downvotes given for the question (Should be zero)
 "views" | Number of times the question was viewed (Should be zero)
 
+  <b>API Demo</b>
+
+Success Response
+
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/backend/[POST]_AddQuestion.gif)
+
+Failure Response
+
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/backend/[POST]_AddQuestion_Error_Response.gif)
+
 </div>
 
 <div>
@@ -152,6 +162,10 @@ The GatorExchange Backend provides APIs for creating and reading questions that 
 "upvotes" | Upvotes given for the question
 "views" | Number of times the question was viewed
 
+  <b>API Demo</b>
+
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/backend/[GET]_GetAllQuestions.gif)
+
 </div>
 
 <div>
@@ -212,5 +226,16 @@ The GatorExchange Backend provides APIs for creating and reading questions that 
 "updatedtime" | Time of question updation
 "upvotes" | Upvotes given for the question
 "views" | Number of times the question was viewed
+
+  <b>API Demo</b>
+
+Success Response
+
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/backend/[GET]_GetQuestionById.gif)
+
+Failure Response
+
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/backend/[GET]_GetQuestionById_Error_Response.gif)
+
 
 </div>
