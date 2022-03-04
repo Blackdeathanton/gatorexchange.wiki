@@ -7,6 +7,7 @@ The GatorExchange Backend provides APIs for creating and reading questions that 
  - [`POST /api/v1/questions`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv1questions)
  - [`GET /api/v1/questions`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#get-apiv1questions)
  - [`GET /api/v1/questions/:id`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#get-apiv1questionsid)
+ - [`DELETE /api/v2/questions/:id`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#delete-apiv2questionsid)
 
 ## Endpoint Definitions
 <div>
