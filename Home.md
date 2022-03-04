@@ -1,1 +1,1 @@
-Welcome to the gatorexchange wiki!
+Welcome to the GatorExchange Wiki!
