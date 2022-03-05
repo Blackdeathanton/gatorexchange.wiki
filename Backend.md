@@ -299,6 +299,11 @@ Failure Response
 }
 ```
 
+  <b>Sample Request</b>
+  ```
+  http://<server_url>:<server_port>/api/v2/search?q=good
+  ```
+
   <b>Sample Response Body</b>
 
 ```json
