@@ -11,7 +11,7 @@ The GatorExchange Backend provides APIs for creating and reading questions that 
  - [`GET /api/v2/search?q=:query`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#get-apiv2searchqquery)
  - [`POST /api/v2/answers`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv2answers)
  - [`POST /api/v2/comments`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv2comments)
- - [`POST /api/v2/question/:id/vote/:vote`]
+ - [`POST /api/v2/question/:id/vote/:vote`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-questionidvotevote)
 
 ## Endpoint Definitions
 <div>
