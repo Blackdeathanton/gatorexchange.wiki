@@ -8,6 +8,9 @@ The GatorExchange Backend provides APIs for creating and reading questions that 
  - [`GET /api/v1/questions`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#get-apiv1questions)
  - [`GET /api/v1/questions/:id`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#get-apiv1questionsid)
  - [`DELETE /api/v2/questions/:id`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#delete-apiv2questionsid)
+ - [`GET /api/v2/search?q=:query`]
+ - [`POST /api/v2/answers`]
+ - [`POST /api/v2/comments`]
 
 ## Endpoint Definitions
 <div>
@@ -271,4 +274,184 @@ Success Response
 Failure Response
 
 ![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/backend/%5BDELETE%5D_DeleteQuestion_Failure.gif)
+</div>
+
+<div>
+   <u><h4>GET /api/v2/search?q=:query</h4></u>
+   
+  <b>Response body</b>
+
+```json
+{
+    "_id": "Question ID",
+    "answers": ["List of Answers"],
+    "author": "Author Name",
+    "body": "Question body",
+    "comments": ["List of Comments"],
+    "createdtime": "Question created time",
+    "downvotes": "Number of Downvotes",
+    "email": "Author Email",
+    "tags": ["List of tags"],
+    "title": "Question title",
+    "updatedtime": "Question updated time",
+    "upvotes": "Number of Upvotes",
+    "views": "Number of Question Views"
+}
+```
+
+  <b>Sample Response Body</b>
+
+```json
+[
+  {
+      "_id": "61f8501e5a82885c6ef0def8",
+      "answers": [],
+      "author": "Owen Shah",
+      "body": "I have started to develop a web application with Golang. I have started off with Gin framework. I would like to know if it is a good framework or do you have any suggestions?",
+      "comments": [],
+      "createdtime": "2022-01-31T16:09:50.915-05:00",
+      "downvotes": 0,
+      "email": "owen@ff.com",
+      "id": "61f8501e5a82885c6ef0def7",
+      "tags": ["go", "web-development"],
+      "title": "How good is Gin framework for web development in Golang?",
+      "updatedtime": "2022-01-31T16:09:50.915-05:00",
+      "upvotes": 0,
+      "views": 0
+  }
+  ,
+  {
+      "_id": "61fa02d85a82885c6ef0defa",
+      "answers": [],
+      "author": "Brian",
+      "body": "I have started to develop a web application with Golang. I have started off with Gin framework. I would like to know if it is a good framework or do you have any suggestions?",
+      "comments": [],
+      "createdtime": "2022-02-01T23:04:40.305-05:00",
+      "downvotes": 0,
+      "email": "Brian@ff.com",
+      "id": "61fa02d85a82885c6ef0def9",
+      "tags": ["go", "web-development"],
+      "title": "How good is Gorilla-Mux framework for web development in Golang?",
+      "updatedtime": "2022-02-01T23:04:40.305-05:00",
+      "upvotes": 0,
+      "views": 0
+  }
+]
+```
+| Parameter | Explanation |
+--- | ---
+"_id" | ID assigned to the question
+"answers" | Answers provided for the question
+"author" | Name of the question's author
+"body" | Explanation of the question
+"comments" | Comments provided for the question
+"createdtime" | Time of question creation
+"downvotes" | Downvotes given for the question
+"email" | Email of the question's author
+"tags" | Tags relevant to the question
+"title" | Title of the question
+"updatedtime" | Time of question updation
+"upvotes" | Upvotes given for the question
+"views" | Number of times the question was viewed
+
+</div>
+
+<div>
+   <u><h4>POST /api/v2/answers</h4></u>
+   <b>Request body</b>
+
+```json 
+{
+    "question_id": "Question Id",
+    "author": "Author Name",
+    "body": "Answer body",
+    "upvotes": 0,
+    "downvotes": 0
+}
+```
+  <b>Response body</b>
+
+```json
+{
+    "InsertedID": "Answer_Id"
+}
+```
+
+  <b>Sample Request Body</b>
+
+```json
+{
+    "question_id": "61fa02d85a82885c6ef0def9",
+    "author": "Owen Shah",
+    "body": "Gin is a web framework written in Go (Golang). It features a martini-like API with performance that is up to 40 times faster thanks to httprouter. If you need performance and good productivity, you will love Gin.",
+    "upvotes": 0,
+    "downvotes": 0
+}
+```
+
+  <b>Sample Response Body</b>
+
+```json
+{
+    "InsertedID": "62211f1a4df5650d2f7625d2"
+}
+```
+| Parameter | Explanation |
+--- | ---
+"question_id" | Id of the Question
+"author" | Name of the answer's author
+"body" | Answer to the question
+"comments" | Comments provided for the answer (Should be empty)
+"upvotes" | Upvotes given for the question (Should be zero)
+"downvotes" | Downvotes given for the question (Should be zero)
+"answer_Id" | Newly generated answer Id
+
+</div>
+
+<div>
+   <u><h4>POST /api/v2/comments</h4></u>
+   <b>Request body</b>
+
+```json 
+{
+    "question_id": "Question Id",
+    "answer_id": "Answer Id",
+    "author": "Author Name",
+    "body": "Answer body"
+}
+```
+  <b>Response body</b>
+
+```json
+{
+    "InsertedID": "comment_Id"
+}
+```
+
+  <b>Sample Request Body</b>
+
+```json
+{
+    "question_id": "61fa02d85a82885c6ef0def9",
+    "answer_id": "62211f1a4df5650d2f7625d2",
+    "author": "Brian",
+    "body": "Thank You for your Feedback."
+}
+```
+
+  <b>Sample Response Body</b>
+
+```json
+{
+    "InsertedID": "62211f1a4df5650d2f7625d2"
+}
+```
+| Parameter | Explanation |
+--- | ---
+"question_id" | Id of the Question
+"answer_id" | Id of the Answer
+"author" | Name of the answer's author
+"body" | Answer to the question
+"comment_Id" | Newly generated comment Id
+
 </div>
