@@ -11,6 +11,7 @@ The GatorExchange Backend provides APIs for creating and reading questions that 
  - [`GET /api/v2/search?q=:query`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#get-apiv2searchqquery)
  - [`POST /api/v2/answers`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv2answers)
  - [`POST /api/v2/comments`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv2comments)
+ - [`POST /api/v2/question/:id/vote/:vote`]
 
 ## Endpoint Definitions
 <div>
@@ -459,4 +460,29 @@ Failure Response
 "body" | Answer to the question
 "comment_Id" | Newly generated comment Id
 
+</div>
+
+<div>
+  <u><h4>POST /question/:id/vote/:vote</h4></u>
+   
+  <b>Response Body</b>
+
+```json
+{
+   "error/status": "Error/Status Message"
+}
+```
+  <b> Sample Response Body </b>
+
+```json 
+{
+    "status": "Vote updated successfully"
+}
+```
+
+```json
+{
+    "error": "Vote update failed"
+}
+```
 </div>
