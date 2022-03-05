@@ -263,5 +263,12 @@ Failure Response
     "error": "Question with the ID is not found"
 }
 ```
+   <b> API Demo </b>
 
+Success Response
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/backend/%5BDELETE%5D_DeleteQuestion_Success.gif)
+
+Failure Response
+
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/backend/%5BDELETE%5D_DeleteQuestion_Failure.gif)
 </div>
