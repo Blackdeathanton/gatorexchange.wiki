@@ -8,9 +8,9 @@ The GatorExchange Backend provides APIs for creating and reading questions that 
  - [`GET /api/v1/questions`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#get-apiv1questions)
  - [`GET /api/v1/questions/:id`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#get-apiv1questionsid)
  - [`DELETE /api/v2/questions/:id`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#delete-apiv2questionsid)
- - [`GET /api/v2/search?q=:query`]
- - [`POST /api/v2/answers`]
- - [`POST /api/v2/comments`]
+ - [`GET /api/v2/search?q=:query`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#get-apiv2searchqquery)
+ - [`POST /api/v2/answers`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv2answers)
+ - [`POST /api/v2/comments`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv2comments)
 
 ## Endpoint Definitions
 <div>
