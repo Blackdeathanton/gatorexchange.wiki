@@ -238,5 +238,30 @@ Failure Response
 
 ![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/backend/[GET]_GetQuestionById_Error_Response.gif)
 
+</div>
+
+<div>
+   <u><h4>DELETE /api/v2/questions:id</h4></u>
+   
+  <b>Response Body</b>
+
+```json
+{
+   "error/status": "Error/Status Message"
+}
+```
+  <b> Sample Response Body </b>
+
+```json 
+{
+    "status": "Question deleted successfully"
+}
+```
+
+```json
+{
+    "error": "Question with the ID is not found"
+}
+```
 
 </div>
