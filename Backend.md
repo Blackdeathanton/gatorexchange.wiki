@@ -387,6 +387,12 @@ Failure Response
 }
 ```
 
+```json
+{
+   "error/status": "Error/Status Message"
+}
+```
+
   <b>Sample Request Body</b>
 
 ```json
@@ -406,6 +412,13 @@ Failure Response
     "InsertedID": "62211f1a4df5650d2f7625d2"
 }
 ```
+
+```json
+{
+    "error": "Error occured while adding answer"
+}
+```
+
 | Parameter | Explanation |
 --- | ---
 "question_id" | Id of the Question
@@ -447,6 +460,12 @@ Failure Response
 }
 ```
 
+```json
+{
+   "error/status": "Error/Status Message"
+}
+```
+
   <b>Sample Request Body</b>
 
 ```json
@@ -465,6 +484,13 @@ Failure Response
     "InsertedID": "62211f1a4df5650d2f7625d2"
 }
 ```
+
+```json
+{
+    "error": "Error occured while adding comment"
+}
+```
+
 | Parameter | Explanation |
 --- | ---
 "question_id" | Id of the Question
