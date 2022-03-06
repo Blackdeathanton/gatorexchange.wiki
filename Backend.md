@@ -360,6 +360,10 @@ Failure Response
 "upvotes" | Upvotes given for the question
 "views" | Number of times the question was viewed
 
+   <b> API Demo </b>
+
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/backend/%5BGET%5D_SearchQuestions.gif)
+
 </div>
 
 <div>
@@ -412,6 +416,15 @@ Failure Response
 "downvotes" | Downvotes given for the question (Should be zero)
 "answer_Id" | Newly generated answer Id
 
+   <b> API Demo </b>
+
+Success Response
+
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/backend/%5BPOST%5D_AddAnswer_Success_Response.gif)
+
+Failure Response
+
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/backend/%5BPOST%5D_AddAnswer_Error_Response.gif)
 </div>
 
 <div>
@@ -460,6 +473,15 @@ Failure Response
 "body" | Answer to the question
 "comment_Id" | Newly generated comment Id
 
+   <b> API Demo </b>
+
+Success Response
+
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/backend/%5BPOST%5D_AddComment_Success_Response.gif)
+
+Failure Response
+
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/backend/%5BPOST%5D_AddComment_Error_Response.gif)
 </div>
 
 <div>
@@ -485,4 +507,16 @@ Failure Response
     "error": "Vote update failed"
 }
 ```
+
+   <b> API Demo </b>
+
+Success Response
+
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/backend/%5BPOST%5D_UpdateVotes_Upvote.gif)
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/backend/%5BPOST%5D_UpdateVotes_Downvote.gif)
+
+Failure Response
+
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/backend/%5BPOST%5D_UpdateVotes_Error_Response.gif)
+
 </div>
