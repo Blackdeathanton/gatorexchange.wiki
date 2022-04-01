@@ -17,6 +17,8 @@ The APIs are categorized into APIs that require authentication and APIs that do 
 
 For an API call to be considered authenticated, a refresh token must be added as a header in the request. The server validates the token before authenticating the request. The token can be fetched by logging in an existing user or by creating a new user.
 
+### Signup and Login APIs
+
 <div>
    <u><h4>POST /api/users/signup</h4></u>
    <b>Request body</b>
