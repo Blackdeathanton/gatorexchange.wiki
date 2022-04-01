@@ -70,8 +70,29 @@ For an API call to be considered authenticated, a refresh token must be added as
 ```json
 
 {
-    "email": "test@gmail.com",
+    "email": "testuser@gmail.com",
     "password": *******
+}
+
+```
+
+<b>Response body</b>
+
+```json
+{
+    "id": "id",
+    "username": "testuser",
+    "email": "testuser@gmail.com",
+    "token": "",
+    "refresh_token": "",
+    "created_time": "2022-03-29T18:34:37.494Z",
+    "updated_time": "2022-03-29T18:34:37.494Z"
+}
+```
+
+```json
+{
+    "error": "User not found"
 }
 
 ```
