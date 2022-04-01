@@ -14,6 +14,9 @@ The APIs are categorized into APIs that require authentication and APIs that do 
  - [`POST /api/v2/answers`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv2answers)
  - [`POST /api/v2/comments`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv2comments)
  - [`POST /api/v2/question/:id/vote/:vote`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-questionidvotevote)
+ - [`DELETE /api/v3/questions/:id/answers/:id`]
+ - [`POST /api/v3/questions/:id/update`]
+ - [`POST /api/v3/questions/:id/answers/:id/update`]
 
 For an API call to be considered authenticated, a refresh token must be added as a header in the request. The server validates the token before authenticating the request. The token can be fetched by logging in an existing user or by creating a new user.
 
@@ -90,12 +93,18 @@ For an API call to be considered authenticated, a refresh token must be added as
  - [`POST /api/v2/answers`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv2answers)
  - [`POST /api/v2/comments`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv2comments)
  - [`POST /api/v2/question/:id/vote/:vote`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-questionidvotevote)
+ - [`POST /api/v3/questions/:id/answers/:id/vote/:vote`]
+ - [`GET /api/v3/questions/tagged/:tag1%20:tag2`]
  - [`GET /api/v1/questions?filters=:param1,:param2`]
  - [`GET /api/v2/search?q=:query&filters=:param1,:param2`]
  - [`GET /api/v3/questions/tagged/:tag?filters=:param1,:param2`]
  - [`GET /api/v1/questions?sort=:param`]
  - [`GET /api/v2/search?q=:query&sort=:param`]
  - [`GET /api/v3/questions/tagged/:tag?sort=:param`]
+ - [`DELETE /api/v3/questions/:id/answers/:id`]
+ - [`POST /api/v3/questions/:id/update`]
+ - [`POST /api/v3/questions/:id/answers/:id/update`]
+ - [`GET /api/v3/tags`]
 
 ---
 
@@ -635,6 +644,139 @@ Failure Response
 
 
 <div>
+  <u><h4>POST /api/v3/questions/:id/answers/:id/vote/:vote</h4></u>
+
+  <b> Sample Request </b>
+
+  ```
+  http://<server_url>:<server_port>/api/v3/questions/<question_id>/answers/<answer_id>/vote/upvote
+  http://<server_url>:<server_port>/api/v3/questions/<question_id>/answers/<answer_id>/vote/downvote
+  ```
+   
+  <b>Response Body</b>
+
+```json
+{
+   "error/status": "Error/Status Message"
+}
+```
+  <b> Sample Response Body </b>
+
+```json 
+{
+    "status": "Vote updated successfully"
+}
+```
+
+```json
+{
+    "error": "An error occurred"
+}
+```
+
+   <b> API Demo </b>
+
+Success Response
+
+
+Failure Response
+
+
+</div>
+
+
+<div>
+  <u><h4>GET /api/v3/questions/tagged/:tag1%20:tag2... </h4></u>
+
+  <b> Sample Request </b>
+
+  ```
+  http://<server_url>:<server_port>/api/v3/questions/tagged/web-development%20go
+  ```
+   
+  <b>Response Body</b>
+
+```json
+[
+  {
+      "_id": "Question ID",
+      "answers": ["List of Answers"],
+      "author": "Author Name",
+      "body": "Question body",
+      "comments": ["List of Comments"],
+      "createdtime": "Question created time",
+      "downvotes": "Number of Downvotes",
+      "email": "Author Email",
+      "tags": ["List of tags"],
+      "title": "Question title",
+      "updatedtime": "Question updated time",
+      "upvotes": "Number of Upvotes",
+      "views": "Number of Question Views"
+  }
+]
+```
+  <b> Sample Response Body </b>
+
+```json
+[
+  {
+      "_id": "61f8501e5a82885c6ef0def8",
+      "answers": [],
+      "author": "Owen Shah",
+      "body": "I have started to develop a web application with Golang. I have started off with Gin framework. I would like to know if it is a good framework or do you have any suggestions?",
+      "comments": [],
+      "createdtime": "2022-01-31T16:09:50.915-05:00",
+      "downvotes": 0,
+      "email": "owen@ff.com",
+      "id": "61f8501e5a82885c6ef0def7",
+      "tags": ["go", "web-development"],
+      "title": "How good is Gin framework for web development in Golang?",
+      "updatedtime": "2022-01-31T16:09:50.915-05:00",
+      "upvotes": 4,
+      "views": 15
+  }
+  ,
+  {
+      "_id": "61fa02d85a82885c6ef0defa",
+      "answers": [],
+      "author": "Brian",
+      "body": "I have started to develop a web application with Golang. I have started off with Gin framework. I would like to know if it is a good framework or do you have any suggestions?",
+      "comments": [],
+      "createdtime": "2022-02-01T23:04:40.305-05:00",
+      "downvotes": 0,
+      "email": "Brian@ff.com",
+      "id": "61fa02d85a82885c6ef0def9",
+      "tags": ["go", "web-development"],
+      "title": "How good is Gorilla-Mux framework for web development in Golang?",
+      "updatedtime": "2022-02-01T23:04:40.305-05:00",
+      "upvotes": 3,
+      "views": 10
+  }
+]
+```
+
+| Parameter | Explanation |
+--- | ---
+"_id" | ID assigned to the question
+"answers" | Answers provided for the question
+"author" | Name of the question's author
+"body" | Explanation of the question
+"comments" | Comments provided for the question
+"createdtime" | Time of question creation
+"downvotes" | Downvotes given for the question
+"email" | Email of the question's author
+"tags" | Tags relevant to the question
+"title" | Title of the question
+"updatedtime" | Time of question updation
+"upvotes" | Upvotes given for the question
+"views" | Number of times the question was viewed
+
+   <b> API Demo </b>
+
+</div>
+
+
+<div>
   <u><h4>GET Filter Questions API </h4></u>
 
   <b> Sample Request </b>
@@ -901,6 +1043,321 @@ Param: recent
 
    <b> API Demo </b>
 
+
+</div>
+
+<div>
+   <u><h4>DELETE /api/v3/questions/:id/answers/:id</h4></u>
+   
+  <b>Response Body</b>
+
+```json
+  {
+      "_id": "Question ID",
+      "answers": ["List of Answers"],
+      "author": "Author Name",
+      "body": "Question body",
+      "comments": ["List of Comments"],
+      "createdtime": "Question created time",
+      "downvotes": "Number of Downvotes",
+      "email": "Author Email",
+      "tags": ["List of tags"],
+      "title": "Question title",
+      "updatedtime": "Question updated time",
+      "upvotes": "Number of Upvotes",
+      "views": "Number of Question Views"
+  }
+```
+  <b> Sample Response Body </b>
+
+```json 
+  {
+      "_id": "61f8501e5a82885c6ef0def8",
+      "answers": [],
+      "author": "Owen Shah",
+      "body": "I have started to develop a web application with Golang. I have started off with Gin framework. I would like to know if it is a good framework or do you have any suggestions?",
+      "comments": [],
+      "createdtime": "2022-01-31T16:09:50.915-05:00",
+      "downvotes": 0,
+      "email": "owen@ff.com",
+      "id": "61f8501e5a82885c6ef0def7",
+      "tags": ["go", "web-development"],
+      "title": "How good is Gin framework for web development in Golang?",
+      "updatedtime": "2022-01-31T16:09:50.915-05:00",
+      "upvotes": 4,
+      "views": 15
+  }
+```
+
+```json
+{
+    "error": "An unknown error occurred"
+}
+```
+
+| Parameter | Explanation |
+--- | ---
+"_id" | ID assigned to the question
+"answers" | Answers provided for the question
+"author" | Name of the question's author
+"body" | Explanation of the question
+"comments" | Comments provided for the question
+"createdtime" | Time of question creation
+"downvotes" | Downvotes given for the question
+"email" | Email of the question's author
+"tags" | Tags relevant to the question
+"title" | Title of the question
+"updatedtime" | Time of question updation
+"upvotes" | Upvotes given for the question
+"views" | Number of times the question was viewed
+
+   <b> API Demo </b>
+
+
+</div>
+
+
+</div>
+
+
+<div>
+   <u><h4>POST /api/v3/questions/:id/update</h4></u>
+   
+  <b>Request Body</b>
+   
+```json
+  {
+      "title": "Question title",
+      "body": "Question body"
+  }
+```
+   
+  <b>Sample Request Body</b>
+   
+```json
+  {
+      "title": "How good is Gin framework for web development in Golang?",
+      "body": "I have started to develop a web application with Golang. I have started off with Gin framework. I would like to know if it is a good framework or do you have any suggestions?"
+  }
+```
+
+  <b>Response Body</b>
+
+```json
+  {
+      "_id": "Question ID",
+      "answers": ["List of Answers"],
+      "author": "Author Name",
+      "body": "Question body",
+      "comments": ["List of Comments"],
+      "createdtime": "Question created time",
+      "downvotes": "Number of Downvotes",
+      "email": "Author Email",
+      "tags": ["List of tags"],
+      "title": "Question title",
+      "updatedtime": "Question updated time",
+      "upvotes": "Number of Upvotes",
+      "views": "Number of Question Views"
+  }
+```
+
+  <b> Sample Response Body </b>
+
+```json 
+  {
+      "_id": "61f8501e5a82885c6ef0def8",
+      "answers": [],
+      "author": "Owen Shah",
+      "body": "I have started to develop a web application with Golang. I have started off with Gin framework. I would like to know if it is a good framework or do you have any suggestions?",
+      "comments": [],
+      "createdtime": "2022-01-31T16:09:50.915-05:00",
+      "downvotes": 0,
+      "email": "owen@ff.com",
+      "id": "61f8501e5a82885c6ef0def7",
+      "tags": ["go", "web-development"],
+      "title": "How good is Gin framework for web development in Golang?",
+      "updatedtime": "2022-01-31T16:09:50.915-05:00",
+      "upvotes": 4,
+      "views": 15
+  }
+```
+
+```json
+{
+    "error": "An unknown error occurred"
+}
+```
+
+| Parameter | Explanation |
+--- | ---
+"_id" | ID assigned to the question
+"answers" | Answers provided for the question
+"author" | Name of the question's author
+"body" | Explanation of the question
+"comments" | Comments provided for the question
+"createdtime" | Time of question creation
+"downvotes" | Downvotes given for the question
+"email" | Email of the question's author
+"tags" | Tags relevant to the question
+"title" | Title of the question
+"updatedtime" | Time of question updation
+"upvotes" | Upvotes given for the question
+"views" | Number of times the question was viewed
+
+   <b> API Demo </b>
+
+
+</div>
+
+
+<div>
+   <u><h4>POST /api/v3/questions/:id/answers/:id/update</h4></u>
+   
+  <b>Request Body</b>
+   
+```json
+  {
+      "body": "Answer body"
+  }
+```
+   
+  <b>Sample Request Body</b>
+   
+```json
+  {
+      "body": "Gin is a web framework written in Go (Golang). It features a martini-like API with performance that is up to 40 times faster thanks to httprouter. If you need performance and good productivity, you will love Gin."
+  }
+```
+
+  <b>Response Body</b>
+
+```json
+  {
+      "_id": "Question ID",
+      "answers": ["List of Answers"],
+      "author": "Author Name",
+      "body": "Question body",
+      "comments": ["List of Comments"],
+      "createdtime": "Question created time",
+      "downvotes": "Number of Downvotes",
+      "email": "Author Email",
+      "tags": ["List of tags"],
+      "title": "Question title",
+      "updatedtime": "Question updated time",
+      "upvotes": "Number of Upvotes",
+      "views": "Number of Question Views"
+  }
+```
+
+  <b> Sample Response Body </b>
+
+```json 
+  {
+      "_id": "61f8501e5a82885c6ef0def8",
+      "answers": 
+      [
+        {
+          "author": "John",
+          "body": "Gin is a web framework written in Go (Golang). It features a martini-like API with performance that is up to 40 times faster thanks to httprouter. If you need performance and good productivity, you will love Gin.",
+          "comments": [],
+          "createdtime": "2022-03-31T21:07:33.712-04:00",
+          "downvotes": 1,
+          "id": "6246505520246471cd2a8cf4",
+          "questionid": "61f8501e5a82885c6ef0def7",
+          "updatedtime": "2022-03-31T21:07:33.712-04:00",
+          "upvotes": 2
+        }
+      ],
+      "author": "Owen Shah",
+      "body": "I have started to develop a web application with Golang. I have started off with Gin framework. I would like to know if it is a good framework or do you have any suggestions?",
+      "comments": [],
+      "createdtime": "2022-01-31T16:09:50.915-05:00",
+      "downvotes": 0,
+      "email": "owen@ff.com",
+      "id": "61f8501e5a82885c6ef0def7",
+      "tags": ["go", "web-development"],
+      "title": "How good is Gin framework for web development in Golang?",
+      "updatedtime": "2022-01-31T16:09:50.915-05:00",
+      "upvotes": 4,
+      "views": 15
+  }
+```
+
+```json
+{
+    "error": "An Error Occurred"
+}
+```
+
+| Parameter | Explanation |
+--- | ---
+"_id" | ID assigned to the question
+"answers" | Answers provided for the question
+"author" | Name of the question's author
+"body" | Explanation of the question
+"comments" | Comments provided for the question
+"createdtime" | Time of question creation
+"downvotes" | Downvotes given for the question
+"email" | Email of the question's author
+"tags" | Tags relevant to the question
+"title" | Title of the question
+"updatedtime" | Time of question updation
+"upvotes" | Upvotes given for the question
+"views" | Number of times the question was viewed
+
+   <b> API Demo </b>
+
+
+</div>
+
+
+<div>
+   <u><h4>GET /api/v3/tags</h4></u>
+   
+   <b>Response Body</b>
+
+```json
+  {
+      "_id": "Tag Name",
+      "count": "Tag Count"
+  }
+```
+
+  <b> Sample Response Body </b>
+
+```json 
+[
+  {
+    "_id": "web-development",
+    "count": 2
+  },
+  {
+    "_id": "react",
+    "count": 8
+  },
+  {
+    "_id": "go",
+    "count": 2
+  },
+  {
+    "_id": "linux",
+    "count": 4
+  }
+]
+```
+
+```json
+{
+    "error": "An Error Occurred"
+}
+```
+
+| Parameter | Explanation |
+--- | ---
+"_id" | Name of the Tag
+"count" | Number of Questions with the Tag
+
+   <b> API Demo </b>
 
 
 </div>
