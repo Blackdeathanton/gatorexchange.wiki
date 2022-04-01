@@ -2,6 +2,82 @@
 
 The GatorExchange Backend provides APIs for creating and reading questions that are posted by different users.
 
+---
+
+## Authentication
+
+The APIs are categorized into APIs that require authentication and APIs that do not require authentication.
+
+### Authenticated APIs
+ - [`POST /api/v1/questions`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv1questions)
+ - [`DELETE /api/v2/questions/:id`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#delete-apiv2questionsid)
+ - [`POST /api/v2/answers`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv2answers)
+ - [`POST /api/v2/comments`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv2comments)
+ - [`POST /api/v2/question/:id/vote/:vote`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-questionidvotevote)
+
+For an API call to be considered authenticated, a refresh token must be added as a header in the request. The server validates the token before authenticating the request. The token can be fetched by logging in an existing user or by creating a new user.
+
+<div>
+   <u><h4>POST /api/users/signup</h4></u>
+   <b>Request body</b>
+
+```json 
+{
+    "username": "testuser",
+    "first_name": "Test",
+    "last_name": "User",
+    "email": "testuser@gmail.com",
+    "password": ********
+}
+```
+
+<b>Response body</b>
+
+```json
+{
+    "InsertedID": "ObjectID"
+}
+
+```
+
+```json
+{
+    "error": "Email Address exists already"
+}
+
+```
+
+```json
+{
+    "error": "Username exists already"
+}
+
+```
+
+<b>Restrictions</b>
+
+ - Email Address and Username should be unique
+ - Password must contain atleast 8 characters
+
+</div>
+
+<div>
+   <u><h4>POST /api/users/login</h4></u>
+   <b>Request body</b>
+
+```json
+
+{
+    "email": "test@gmail.com",
+    "password": *******
+}
+
+```
+
+</div>
+
+---
+
 ## Endpoints
 
  - [`POST /api/v1/questions`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv1questions)
@@ -12,6 +88,8 @@ The GatorExchange Backend provides APIs for creating and reading questions that 
  - [`POST /api/v2/answers`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv2answers)
  - [`POST /api/v2/comments`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv2comments)
  - [`POST /api/v2/question/:id/vote/:vote`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-questionidvotevote)
+
+---
 
 ## Endpoint Definitions
 <div>
