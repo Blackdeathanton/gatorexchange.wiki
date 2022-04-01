@@ -14,9 +14,9 @@ The APIs are categorized into APIs that require authentication and APIs that do 
  - [`POST /api/v2/answers`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv2answers)
  - [`POST /api/v2/comments`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv2comments)
  - [`POST /api/v2/question/:id/vote/:vote`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-questionidvotevote)
- - [`DELETE /api/v3/questions/:id/answers/:id`]
- - [`POST /api/v3/questions/:id/update`]
- - [`POST /api/v3/questions/:id/answers/:id/update`]
+ - [`DELETE /api/v3/questions/:id/answers/:id`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#delete-apiv3questionsidanswersid)
+ - [`POST /api/v3/questions/:id/update`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv3questionsidupdate)
+ - [`POST /api/v3/questions/:id/answers/:id/update`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv3questionsidanswersidupdate)
 
 For an API call to be considered authenticated, a refresh token must be added as a header in the request. The server validates the token before authenticating the request. The token can be fetched by logging in an existing user or by creating a new user.
 
@@ -114,18 +114,18 @@ For an API call to be considered authenticated, a refresh token must be added as
  - [`POST /api/v2/answers`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv2answers)
  - [`POST /api/v2/comments`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv2comments)
  - [`POST /api/v2/question/:id/vote/:vote`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-questionidvotevote)
- - [`POST /api/v3/questions/:id/answers/:id/vote/:vote`]
- - [`GET /api/v3/questions/tagged/:tag1%20:tag2`]
- - [`GET /api/v1/questions?filters=:param1,:param2`]
- - [`GET /api/v2/search?q=:query&filters=:param1,:param2`]
- - [`GET /api/v3/questions/tagged/:tag?filters=:param1,:param2`]
- - [`GET /api/v1/questions?sort=:param`]
- - [`GET /api/v2/search?q=:query&sort=:param`]
- - [`GET /api/v3/questions/tagged/:tag?sort=:param`]
- - [`DELETE /api/v3/questions/:id/answers/:id`]
- - [`POST /api/v3/questions/:id/update`]
- - [`POST /api/v3/questions/:id/answers/:id/update`]
- - [`GET /api/v3/tags`]
+ - [`POST /api/v3/questions/:id/answers/:id/vote/:vote`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv3questionsidanswersidvotevote)
+ - [`GET /api/v3/questions/tagged/:tag1%20:tag2`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#get-apiv3questionstaggedtag120tag2-)
+ - [`GET /api/v1/questions?filters=:param1,:param2`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#get-filter-questions-api-)
+ - [`GET /api/v2/search?q=:query&filters=:param1,:param2`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#get-filter-questions-api-)
+ - [`GET /api/v3/questions/tagged/:tag?filters=:param1,:param2`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#get-filter-questions-api-)
+ - [`GET /api/v1/questions?sort=:param`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#get-sort-questions-api-)
+ - [`GET /api/v2/search?q=:query&sort=:param`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#get-sort-questions-api-)
+ - [`GET /api/v3/questions/tagged/:tag?sort=:param`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#get-sort-questions-api-)
+ - [`DELETE /api/v3/questions/:id/answers/:id`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#delete-apiv3questionsidanswersid)
+ - [`POST /api/v3/questions/:id/update`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv3questionsidupdate)
+ - [`POST /api/v3/questions/:id/answers/:id/update`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv3questionsidanswersidupdate)
+ - [`GET /api/v3/tags`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#get-apiv3tags)
 
 ---
 
