@@ -511,7 +511,7 @@ Failure Response
 </div>
 
 <div>
-  <u><h4>POST /question/:id/vote/:vote</h4></u>
+  <u><h4>POST /api/v2/questions/:id/vote/:vote</h4></u>
    
   <b>Response Body</b>
 
@@ -544,5 +544,101 @@ Success Response
 Failure Response
 
 ![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/backend/%5BPOST%5D_UpdateVotes_Error_Response.gif)
+
+</div>
+
+
+<div>
+  <u><h4>GET /api/v1/questions?filters=:param1,:param2 </h4></u>
+  <u><h4>GET /api/v2/search?q=:query?filters=:param1,:param2 </h4></u>
+  <u><h4>GET /api/v3/questions/tagged/:tag?filters=:param1,:param2 </h4></u>
+
+  <b> Sample Request </b>
+
+  ```
+  http://<server_url>:<server_port>/api/v1/questions?filters=HasUpvotes,NoAnswers
+  http://<server_url>:<server_port>/api/v2/search?q=go?filters=HasUpvotes,NoAnswers
+  http://<server_url>:<server_port>/api/v3/questions/tagged/go?filters=HasUpvotes,NoAnswers
+  ```
+   
+  <b>Response Body</b>
+
+```json
+{
+    "_id": "Question ID",
+    "answers": ["List of Answers"],
+    "author": "Author Name",
+    "body": "Question body",
+    "comments": ["List of Comments"],
+    "createdtime": "Question created time",
+    "downvotes": "Number of Downvotes",
+    "email": "Author Email",
+    "tags": ["List of tags"],
+    "title": "Question title",
+    "updatedtime": "Question updated time",
+    "upvotes": "Number of Upvotes",
+    "views": "Number of Question Views"
+}
+```
+  <b> Sample Response Body </b>
+
+  Params: HasUpvotes,NoAnswers
+
+```json
+[
+  {
+      "_id": "61f8501e5a82885c6ef0def8",
+      "answers": [],
+      "author": "Owen Shah",
+      "body": "I have started to develop a web application with Golang. I have started off with Gin framework. I would like to know if it is a good framework or do you have any suggestions?",
+      "comments": [],
+      "createdtime": "2022-01-31T16:09:50.915-05:00",
+      "downvotes": 0,
+      "email": "owen@ff.com",
+      "id": "61f8501e5a82885c6ef0def7",
+      "tags": ["go", "web-development"],
+      "title": "How good is Gin framework for web development in Golang?",
+      "updatedtime": "2022-01-31T16:09:50.915-05:00",
+      "upvotes": 4,
+      "views": 5
+  }
+  ,
+  {
+      "_id": "61fa02d85a82885c6ef0defa",
+      "answers": [],
+      "author": "Brian",
+      "body": "I have started to develop a web application with Golang. I have started off with Gin framework. I would like to know if it is a good framework or do you have any suggestions?",
+      "comments": [],
+      "createdtime": "2022-02-01T23:04:40.305-05:00",
+      "downvotes": 0,
+      "email": "Brian@ff.com",
+      "id": "61fa02d85a82885c6ef0def9",
+      "tags": ["go", "web-development"],
+      "title": "How good is Gorilla-Mux framework for web development in Golang?",
+      "updatedtime": "2022-02-01T23:04:40.305-05:00",
+      "upvotes": 3,
+      "views": 10
+  }
+]
+```
+| Parameter | Explanation |
+--- | ---
+"_id" | ID assigned to the question
+"answers" | Answers provided for the question
+"author" | Name of the question's author
+"body" | Explanation of the question
+"comments" | Comments provided for the question
+"createdtime" | Time of question creation
+"downvotes" | Downvotes given for the question
+"email" | Email of the question's author
+"tags" | Tags relevant to the question
+"title" | Title of the question
+"updatedtime" | Time of question updation
+"upvotes" | Upvotes given for the question
+"views" | Number of times the question was viewed
+
+   <b> API Demo </b>
+
+
 
 </div>
