@@ -117,7 +117,6 @@ For an API call to be considered authenticated, a refresh token must be added as
  - [`POST /api/v3/questions/:id/answers/:id/vote/:vote`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv3questionsidanswersidvotevote)
  - [`GET /api/v3/questions/tagged/:tag1%20:tag2`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#get-apiv3questionstaggedtag120tag2-)
  - [`GET /api/v1/questions?filters=:param1,:param2`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#get-filter-questions-api-)
- - [`GET /api/v2/search?q=:query&filters=:param1,:param2`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#get-filter-questions-api-)
  - [`GET /api/v3/questions/tagged/:tag?filters=:param1,:param2`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#get-filter-questions-api-)
  - [`GET /api/v1/questions?sort=:param`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#get-sort-questions-api-)
  - [`GET /api/v2/search?q=:query&sort=:param`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#get-sort-questions-api-)
@@ -804,7 +803,6 @@ Failure Response
 
   ```
   http://<server_url>:<server_port>/api/v1/questions?filters=HasUpvotes,NoAnswers
-  http://<server_url>:<server_port>/api/v2/search?q=go&filters=HasUpvotes,NoAnswers
   http://<server_url>:<server_port>/api/v3/questions/tagged/go?filters=HasUpvotes,NoAnswers
   ```
    
