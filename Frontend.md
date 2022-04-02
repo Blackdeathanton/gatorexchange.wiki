@@ -77,6 +77,25 @@ In order to view a particular question and its associated answers/comments, user
 ### Upvote and Downvote functionalities
 `Only for authenticated users`
 
+Users that are authenticated(having an account in GatorExchange and logged-in) by the application, can upvote and downvote any question posted. These users can also upvote and downvote any answer given for a question. Voting functionalities can be done from the question detail view page. Aggregate vote count for every answer for a question will be shown.
+
+ - **Sprint3**
+
+
+### Filter Questions
+In the questions list page(home page), all users(both logged-in or not) can use the filter functionality to sort/filter questions as well view questions based on tags. 
+Following are the filter categories: 
+1. Filter based on - No Answer, Has Upvotes
+2. Sort based on - Recent, views, Upvotes
+3. Tags like - Java, React, Go etc.,
+
+ - **Sprint3**
+
+### All Tags
+A list of all the tags used in all the questions posted in the platform will be listed in Tags page. Using the sidebar navigation the Tags page can be accessed. Each tag will be shown along with the number of questions in which the tag was used. Clicking on a particular tag in the tags page, will give a list of all questions with that tag. For example, clicking on the tag Go will list all questions related to Go language.
+
+ - **Sprint3**
+
 
 ### Header section
 The header section consists of a topbar with the `GatorExchange logo` which allows navigation to home page. The topbar also provides an option to search questions using keywords through a `search bar`. This header section has the `Log In`, `Logout` options in the right corner.
