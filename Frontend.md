@@ -1,16 +1,31 @@
 ## Frontend features
 
 The GatorExchange Frontend provides the following features to the users:
+* User account creation - login, logout
 * View list of all questions asked 
+* Search from the list of questions
 * Ask/Post a question to the GatorExchange community 
-* View a particular question from list page
-* Application Topbar
-* Navigate between questions, home and other pages using the sidebar
+* View a particular question and its answers/comment from list page
+* Navigate between questions, home and other pages using the sidebar and appbar
+* Upvote and downvote any question(s) and any answer(s)
+* Filter, sort questions and view tagged questions
+* View list of tags used in questions
 
 ## Feature Description
 
+### User account creation - Login/Logout
+Users can create an account in the application by clicking the Log In option in the right top corner and navigating to the register page. Details like First name, Last name, user email, user password and user name will have to be given to successfully create an account in GatorExchange. Once a user has logged in, appropriate authentication headers are added in each request to the backend. 
+
+Features exclusively for Authenticated Users:
+1. Post a question to the GatorExchange platform
+2. Add answers and comments to any question in the platform
+3. Upvoting and downvoting questions, answers
+
+- **Sprint3**
+
+
 ### Questions List
-The main page of the GatorExchange application is the `questions list view` page which has all the questions listed as a card. Each `question card` will show the title of the question, a glimpse of the question description, the number of answers available for the question, number of views, upvote and downvote count. The questions list view page also has a button in the right top corner for users to post/ask their question to the GatorExchange community. 
+The main page of the GatorExchange application is the `questions list view` page which has all the questions listed as a card. Each `question card` will show the title of the question, a glimpse of the question description, the number of answers available for the question, number of views, upvote and downvote aggregate count as well as tags of each question. On clicking any tag shown in the card, all questions with that particular tag will be listed. The questions list view page also has a button in the right top corner for users to post/ask their question to the GatorExchange community. 
 
  - **Sprint1**
 
@@ -20,8 +35,19 @@ The main page of the GatorExchange application is the `questions list view` page
 
 ![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/frontend/sprint2/view-questions.gif)
 
-### Ask a question
-Once a user clicks on the ask question button in the list view page of the application, the user will be navigated to the add question page. In the ask question page, users will be provided with the option to `post questions` in the format of question title, question body/description and associated tags.
+ - **Sprint3 (Enabled tagged questions viewing option from question cards list)**
+
+
+### Search Functionality
+Any user, with or without an account in GatorExchange can use the search bar to search for questions using keywords. Once the response from the backend for the given keyword is received, the questions list is updated.  
+
+ - **Sprint3 (Integrated search functionality with backend API)**
+
+
+### Ask a question 
+`Only for authenticated users`
+
+Once a user clicks on the ask question button in the questions list view page of the application, the user will be navigated to the add question page. In the ask question page, users will be provided with the option to `post questions` in the format of question title, question body/description and associated tags. 
 
  - **Sprint1**
 
@@ -31,8 +57,11 @@ Once a user clicks on the ask question button in the list view page of the appli
 
 ![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/frontend/sprint2/ask-question.gif)
 
+ - **Sprint3 (Added user auth functionalities using token in headers)**
+
+
 ### View question 
-In order to view a particular question and its associated answers, users have to click on the desired question card in the list view page. This will navigate the user to the `question answer` page which will have the question title, entire question description, answers from other users along with the upvote and downvote for each answer, comments along with the option to add a comment.
+In order to view a particular question and its associated answers/comments, users have to click on the desired question card in the questions list view page. This will navigate the user to the `question answer` page which will have the question title, entire question description, number of votes for the question, answers from other users along vote count for each answer, comments along with the option to add a comment. 
 
  - **Sprint1**
 
@@ -42,8 +71,15 @@ In order to view a particular question and its associated answers, users have to
 
 ![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/frontend/sprint2/add-answer-comment.gif)
 
+ - **Sprint3 (Enabled user authentication changes by including request headers for adding answers. Logged-in user check for adding answers and redirecting to login page otherwise)**
+
+
+### Upvote and Downvote functionalities
+`Only for authenticated users`
+
+
 ### Header section
-The header section consists of a topbar with the `GatorExchange logo` which allows navigation to home page. The topbar also provides an option to search questions and answers through a `search bar`.
+The header section consists of a topbar with the `GatorExchange logo` which allows navigation to home page. The topbar also provides an option to search questions using keywords through a `search bar`. This header section has the `Log In`, `Logout` options in the right corner.
 
 ### Sidebar
 The application facilitates `easy navigation` for users, between different modules like home page, question list view page and tags view page(will be developed in later sprints) and the users page(will be developed in later sprints) using a navigation bar on the left side.
