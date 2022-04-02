@@ -23,6 +23,7 @@ Features exclusively for Authenticated Users:
 
 - **Sprint3**
 
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/frontend/sprint3/user-authentication.gif)
 
 ### Questions List
 The main page of the GatorExchange application is the `questions list view` page which has all the questions listed as a card. Each `question card` will show the title of the question, a glimpse of the question description, the number of answers available for the question, number of views, upvote and downvote aggregate count as well as tags of each question. On clicking any tag shown in the card, all questions with that particular tag will be listed. The questions list view page also has a button in the right top corner for users to post/ask their question to the GatorExchange community. 
@@ -37,12 +38,14 @@ The main page of the GatorExchange application is the `questions list view` page
 
  - **Sprint3 (Enabled tagged questions viewing option from question cards list)**
 
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/frontend/sprint3/all-questions-tag.gif)
 
 ### Search Functionality
 Any user, with or without an account in GatorExchange can use the search bar to search for questions using keywords. Once the response from the backend for the given keyword is received, the questions list is updated.  
 
  - **Sprint3 (Integrated search functionality with backend API)**
 
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/frontend/sprint3/search.gif)
 
 ### Ask a question 
 `Only for authenticated users`
@@ -59,6 +62,8 @@ Once a user clicks on the ask question button in the questions list view page of
 
  - **Sprint3 (Added user auth functionalities using token in headers)**
 
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/frontend/sprint3/ask-question.gif)
+
 
 ### View question 
 In order to view a particular question and its associated answers/comments, users have to click on the desired question card in the questions list view page. This will navigate the user to the `question answer` page which will have the question title, entire question description, number of votes for the question, answers from other users along vote count for each answer, comments along with the option to add a comment. 
@@ -73,6 +78,10 @@ In order to view a particular question and its associated answers/comments, user
 
  - **Sprint3 (Enabled user authentication changes by including request headers for adding answers. Logged-in user check for adding answers and redirecting to login page otherwise)**
 
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/frontend/sprint3/add-answer-comment-without-login.gif)
+
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/frontend/sprint3/add-answer-comment-loggedin.gif)
+
 
 ### Upvote and Downvote functionalities
 `Only for authenticated users`
@@ -81,6 +90,9 @@ Users that are authenticated(having an account in GatorExchange and logged-in) b
 
  - **Sprint3**
 
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/frontend/sprint3/upvote-downvote-without-login.gif)
+
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/frontend/sprint3/upvote-downvote-with-login.gif)
 
 ### Filter Questions
 In the questions list page(home page), all users(both logged-in or not) can use the filter functionality to sort/filter questions as well view questions based on tags. 
@@ -91,11 +103,14 @@ Following are the filter categories:
 
  - **Sprint3**
 
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/frontend/sprint3/filter.gif)
+
 ### All Tags
 A list of all the tags used in all the questions posted in the platform will be listed in Tags page. Using the sidebar navigation the Tags page can be accessed. Each tag will be shown along with the number of questions in which the tag was used. Clicking on a particular tag in the tags page, will give a list of all questions with that tag. For example, clicking on the tag Go will list all questions related to Go language.
 
  - **Sprint3**
 
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/frontend/sprint3/tags-page.gif)
 
 ### Header section
 The header section consists of a topbar with the `GatorExchange logo` which allows navigation to home page. The topbar also provides an option to search questions using keywords through a `search bar`. This header section has the `Log In`, `Logout` options in the right corner.
