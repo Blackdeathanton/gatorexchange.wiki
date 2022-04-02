@@ -696,10 +696,7 @@ Failure Response
 
    <b> API Demo </b>
 
-Success Response
-
-
-Failure Response
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/backend/%5BPOST%5D_UpdateAnswerVotes.gif)
 
 
 </div>
@@ -792,6 +789,8 @@ Failure Response
 "views" | Number of times the question was viewed
 
    <b> API Demo </b>
+
+   ![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/backend/%5BGET%5D_GetQuestionsByTag.gif)
 
 </div>
 
@@ -886,7 +885,7 @@ Failure Response
 
    <b> API Demo </b>
 
-
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/backend/%5BGET%5D_FilterQuestions.gif)
 
 </div>
 
@@ -1062,6 +1061,7 @@ Param: recent
 
    <b> API Demo </b>
 
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/backend/%5BGET%5D_SortQuestions.gif)
 
 </div>
 
@@ -1132,9 +1132,7 @@ Param: recent
 
    <b> API Demo </b>
 
-
-</div>
-
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/backend/%5BDELETE%5D_DeleteAnswer.gif)
 
 </div>
 
@@ -1225,6 +1223,7 @@ Param: recent
 
    <b> API Demo </b>
 
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/backend/%5BPOST%5D_UpdateQuestion.gif)
 
 </div>
 
@@ -1326,6 +1325,7 @@ Param: recent
 
    <b> API Demo </b>
 
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/backend/%5BPOST%5D_UpdateAnswer.gif)
 
 </div>
 
@@ -1378,5 +1378,6 @@ Param: recent
 
    <b> API Demo </b>
 
+   ![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/backend/%5BGET%5D_GetAllTags.gif)
 
 </div>
