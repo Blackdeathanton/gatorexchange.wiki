@@ -1454,6 +1454,13 @@ Param: recent
 
    <b> API Demo </b>
 
+Success Response
+
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/backend/%5BDELETE%5D_DeleteCommentById_I_Success_Response.gif)
+
+Failure Response
+
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/backend/%5BDELETE%5D_DeleteCommentById_I_Error_Response.gif)
 
 
 </div>
@@ -1538,7 +1545,13 @@ Param: recent
 
    <b> API Demo </b>
 
+Success Response
 
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/backend/%5BDELETE%5D_DeleteCommentById_II_Success_Response.gif)
+
+Failure Response
+
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/backend/%5BDELETE%5D_DeleteCommentById_II_Error_Response.gif)
 
 </div>
 
@@ -1598,6 +1611,6 @@ Param: recent
 
   <b>API Demo</b>
 
-
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/backend/%5BGET%5D_GetUserData.gif)
 
 </div>
