@@ -10,6 +10,9 @@ The GatorExchange Frontend provides the following features to the users:
 * Upvote and downvote any question(s) and any answer(s)
 * Filter, sort questions and view tagged questions
 * View list of tags used in questions
+* Edit and delete the questions which they posted
+* Edit and delete the answers which they posted
+* View the user profile page
 
 ## Feature Description
 
@@ -111,6 +114,28 @@ A list of all the tags used in all the questions posted in the platform will be 
  - **Sprint3**
 
 ![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/frontend/sprint3/tags-page.gif)
+
+### Edit and delete questions functionality
+This platform will allow the users to edit and delete the questions which they have posted. In order to perform these actions the user must be logged into their account. The users can only edit/delete the questions which they have posted. The edit/delete option will not be displayed in the questions which are posted by some other users. 
+
+ - **Sprint4**
+
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/frontend/sprint4/edit-delete-question.gif)
+
+### Edit and delete answers functionality
+This platform will allow the users to edit and delete the answers which they have posted. In order to perform these actions the user must be logged into their account. The users can only edit/delete the answers which they have posted. The edit/delete option will not be displayed in the answers which are posted by some other users. 
+
+ - **Sprint4**
+
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/frontend/sprint4/edit-delete-answer.gif)
+
+### User Profile
+The user can view their profile page by clicking the user profile picture displayed at the right end of the app bar. Once the user has logged into their account, the user profile picture icon will be displayed. Clicking on that icon will navigate the user to their profile page. The profile page will display their personal details, stats which include the number of questions they posted, the number of answers they posted and the number of tags they have used. The profile page will also display all the questions they have posted and the tags they have used, clicking on them will navigate the user to the corresponding question/ tag. 
+
+ - **Sprint4**
+
+![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/frontend/sprint4/user-profile-page.gif)
+
 
 ### Header section
 The header section consists of a topbar with the `GatorExchange logo` which allows navigation to home page. The topbar also provides an option to search questions using keywords through a `search bar`. This header section has the `Log In`, `Logout` options in the right corner.
