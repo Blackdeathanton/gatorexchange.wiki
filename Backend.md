@@ -17,8 +17,8 @@ The APIs are categorized into APIs that require authentication and APIs that do 
  - [`DELETE /api/v3/questions/:id/answers/:id`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#delete-apiv3questionsidanswersid)
  - [`POST /api/v3/questions/:id/update`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv3questionsidupdate)
  - [`POST /api/v3/questions/:id/answers/:id/update`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv3questionsidanswersidupdate)
- - [`DELETE /api/v4/questions/:id/comments/:id`]
- - [`DELETE /api/v4/questions/:id/answers/:id/comments/:id`]
+ - [`DELETE /api/v4/questions/:id/comments/:id`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#delete-apiv4questionsidcommentsid)
+ - [`DELETE /api/v4/questions/:id/answers/:id/comments/:id`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#delete-apiv4questionsidanswersidcommentsid)
 
 For an API call to be considered authenticated, a refresh token must be added as a header in the request. The server validates the token before authenticating the request. The token can be fetched by logging in an existing user or by creating a new user.
 
@@ -127,9 +127,9 @@ For an API call to be considered authenticated, a refresh token must be added as
  - [`POST /api/v3/questions/:id/update`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv3questionsidupdate)
  - [`POST /api/v3/questions/:id/answers/:id/update`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv3questionsidanswersidupdate)
  - [`GET /api/v3/tags`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#get-apiv3tags)
- - [`DELETE /api/v4/questions/:id/comments/:id`]
- - [`DELETE /api/v4/questions/:id/answers/:id/comments/:id`]
- - [`GET /api/v4/users/:name`]
+ - [`DELETE /api/v4/questions/:id/comments/:id`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#delete-apiv4questionsidcommentsid)
+ - [`DELETE /api/v4/questions/:id/answers/:id/comments/:id`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#delete-apiv4questionsidanswersidcommentsid)
+ - [`GET /api/v4/users/:name`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#get-apiv4usersname)
 
 ---
 
