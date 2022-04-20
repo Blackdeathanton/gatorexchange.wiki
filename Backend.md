@@ -1580,22 +1580,59 @@ Failure Response
   <b>Sample Response Body</b>
 
 ```json
-{
-    "_id": "61f8501e5a82885c6ef0def8",
-    "answers": [],
-    "author": "Owen Shah",
-    "body": "I have started to develop a web application with Golang. I have started off with Gin framework. I would like to know if it is a good framework or do you have any suggestions?",
-    "comments": [],
-    "createdtime": "2022-01-31T16:09:50.915-05:00",
-    "downvotes": 0,
-    "email": "owen@ff.com",
-    "id": "61f8501e5a82885c6ef0def7",
-    "tags": ["go", "web-development"],
-    "title": "How good is Gin framework for web development in Golang?",
-    "updatedtime": "2022-01-31T16:09:50.915-05:00",
-    "upvotes": 0,
-    "views": 0
-}
+[
+  {
+    "answers": [
+      {
+        "body": "<p>Gin is a web framework written in Go (Golang). It features a martini-like API with performance that is up to 40 times faster thanks to httprouter. If you need performance and good productivity, you will love Gin.</p>",
+        "createdtime": "2022-04-01T01:07:33.712Z",
+        "downvotes": 1,
+        "id": "6246505520246471cd2a8cf4",
+        "questionid": "61f8501e5a82885c6ef0def7",
+        "updatedtime": "2022-04-02T00:54:00.271Z",
+        "upvotes": 2
+      }
+    ],
+    "createdtime": "2022-03-31T00:27:58.526Z",
+    "email": "admin1@abc.com",
+    "firstname": "admin",
+    "id": "6244f58e44be2861e447bfda",
+    "lastname": "one",
+    "questions": [
+      {
+        "author_email": "admin1@abc.com",
+        "body": "<p><strong>Content</strong></p>",
+        "createdtime": "2022-04-01T21:02:35.597Z",
+        "downvotes": 1,
+        "id": "6247686b33ef57dcc70d43f4",
+        "tags": [
+          "questions",
+          "POST",
+          "API"
+        ],
+        "title": "Questions POST API not working test",
+        "updatedtime": "2022-04-19T23:29:37.865Z",
+        "upvotes": 8,
+        "views": 21
+      }
+    ],
+    "tags": [
+      {
+        "_id": "questions"
+      },
+      {
+        "_id": "mapreduce"
+      },
+      {
+        "_id": "POST"
+      },
+      {
+        "_id": "API"
+      }
+    ],
+    "username": "admin1"
+  }
+]
 ```
 | Parameter | Explanation |
 --- | ---
