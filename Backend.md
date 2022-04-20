@@ -17,6 +17,8 @@ The APIs are categorized into APIs that require authentication and APIs that do 
  - [`DELETE /api/v3/questions/:id/answers/:id`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#delete-apiv3questionsidanswersid)
  - [`POST /api/v3/questions/:id/update`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv3questionsidupdate)
  - [`POST /api/v3/questions/:id/answers/:id/update`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv3questionsidanswersidupdate)
+ - [`DELETE /api/v4/questions/:id/comments/:id`]
+ - [`DELETE /api/v4/questions/:id/answers/:id/comments/:id`]
 
 For an API call to be considered authenticated, a refresh token must be added as a header in the request. The server validates the token before authenticating the request. The token can be fetched by logging in an existing user or by creating a new user.
 
@@ -125,6 +127,9 @@ For an API call to be considered authenticated, a refresh token must be added as
  - [`POST /api/v3/questions/:id/update`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv3questionsidupdate)
  - [`POST /api/v3/questions/:id/answers/:id/update`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#post-apiv3questionsidanswersidupdate)
  - [`GET /api/v3/tags`](https://github.com/Blackdeathanton/gatorexchange/wiki/Backend#get-apiv3tags)
+ - [`DELETE /api/v4/questions/:id/comments/:id`]
+ - [`DELETE /api/v4/questions/:id/answers/:id/comments/:id`]
+ - [`GET /api/v4/users/:name`]
 
 ---
 
@@ -212,10 +217,10 @@ Failure Response
 ```json
 {
     "_id": "Question ID",
-    "answers": ["List of Answers"],
+    "answers_count": "Number of Answers",
+    "comments_count": "Number of Comments",
     "author": "Author Name",
     "body": "Question body",
-    "comments": ["List of Comments"],
     "createdtime": "Question created time",
     "downvotes": "Number of Downvotes",
     "email": "Author Email",
@@ -233,10 +238,10 @@ Failure Response
 [
   {
       "_id": "61f8501e5a82885c6ef0def8",
-      "answers": [],
+      "answers_count": 0,
+      "comments_count": 0,
       "author": "Owen Shah",
       "body": "I have started to develop a web application with Golang. I have started off with Gin framework. I would like to know if it is a good framework or do you have any suggestions?",
-      "comments": [],
       "createdtime": "2022-01-31T16:09:50.915-05:00",
       "downvotes": 0,
       "email": "owen@ff.com",
@@ -250,10 +255,10 @@ Failure Response
   ,
   {
       "_id": "61fa02d85a82885c6ef0defa",
-      "answers": [],
+      "answers_count": 0,
+      "comments_count": 0,
       "author": "Brian",
       "body": "I have started to develop a web application with Golang. I have started off with Gin framework. I would like to know if it is a good framework or do you have any suggestions?",
-      "comments": [],
       "createdtime": "2022-02-01T23:04:40.305-05:00",
       "downvotes": 0,
       "email": "Brian@ff.com",
@@ -269,10 +274,10 @@ Failure Response
 | Parameter | Explanation |
 --- | ---
 "_id" | ID assigned to the question
-"answers" | Answers provided for the question
+"answers_count" | Number of answers present in the question
+"comments_count" | Number of comments present in the question
 "author" | Name of the question's author
 "body" | Explanation of the question
-"comments" | Comments provided for the question
 "createdtime" | Time of question creation
 "downvotes" | Downvotes given for the question
 "email" | Email of the question's author
@@ -360,7 +365,7 @@ Failure Response
 </div>
 
 <div>
-   <u><h4>DELETE /api/v2/questions:id</h4></u>
+   <u><h4>DELETE /api/v2/questions/:id</h4></u>
    
   <b>Response Body</b>
 
@@ -400,10 +405,10 @@ Failure Response
 ```json
 {
     "_id": "Question ID",
-    "answers": ["List of Answers"],
+    "answers_count": "Number of Answers",
+    "comments_count": "Number of Comments",
     "author": "Author Name",
     "body": "Question body",
-    "comments": ["List of Comments"],
     "createdtime": "Question created time",
     "downvotes": "Number of Downvotes",
     "email": "Author Email",
@@ -426,10 +431,10 @@ Failure Response
 [
   {
       "_id": "61f8501e5a82885c6ef0def8",
-      "answers": [],
+      "answers_count": 0,
+      "comments_count": 0,
       "author": "Owen Shah",
       "body": "I have started to develop a web application with Golang. I have started off with Gin framework. I would like to know if it is a good framework or do you have any suggestions?",
-      "comments": [],
       "createdtime": "2022-01-31T16:09:50.915-05:00",
       "downvotes": 0,
       "email": "owen@ff.com",
@@ -443,10 +448,10 @@ Failure Response
   ,
   {
       "_id": "61fa02d85a82885c6ef0defa",
-      "answers": [],
+      "answers_count": 0,
+      "comments_count": 0,
       "author": "Brian",
       "body": "I have started to develop a web application with Golang. I have started off with Gin framework. I would like to know if it is a good framework or do you have any suggestions?",
-      "comments": [],
       "createdtime": "2022-02-01T23:04:40.305-05:00",
       "downvotes": 0,
       "email": "Brian@ff.com",
@@ -462,10 +467,10 @@ Failure Response
 | Parameter | Explanation |
 --- | ---
 "_id" | ID assigned to the question
-"answers" | Answers provided for the question
+"answers_count" | Number of answers present in the question
+"comments_count" | Number of comments present in the question
 "author" | Name of the question's author
 "body" | Explanation of the question
-"comments" | Comments provided for the question
 "createdtime" | Time of question creation
 "downvotes" | Downvotes given for the question
 "email" | Email of the question's author
@@ -717,10 +722,10 @@ Failure Response
 [
   {
       "_id": "Question ID",
-      "answers": ["List of Answers"],
+      "answers_count": "Number of Answers",
+      "comments_count": "Number of Comments",
       "author": "Author Name",
       "body": "Question body",
-      "comments": ["List of Comments"],
       "createdtime": "Question created time",
       "downvotes": "Number of Downvotes",
       "email": "Author Email",
@@ -738,10 +743,10 @@ Failure Response
 [
   {
       "_id": "61f8501e5a82885c6ef0def8",
-      "answers": [],
       "author": "Owen Shah",
       "body": "I have started to develop a web application with Golang. I have started off with Gin framework. I would like to know if it is a good framework or do you have any suggestions?",
-      "comments": [],
+      "answers_count": 0,
+      "comments_count": 0,
       "createdtime": "2022-01-31T16:09:50.915-05:00",
       "downvotes": 0,
       "email": "owen@ff.com",
@@ -755,10 +760,10 @@ Failure Response
   ,
   {
       "_id": "61fa02d85a82885c6ef0defa",
-      "answers": [],
       "author": "Brian",
       "body": "I have started to develop a web application with Golang. I have started off with Gin framework. I would like to know if it is a good framework or do you have any suggestions?",
-      "comments": [],
+      "answers_count": 0,
+      "comments_count": 0,
       "createdtime": "2022-02-01T23:04:40.305-05:00",
       "downvotes": 0,
       "email": "Brian@ff.com",
@@ -775,10 +780,10 @@ Failure Response
 | Parameter | Explanation |
 --- | ---
 "_id" | ID assigned to the question
-"answers" | Answers provided for the question
 "author" | Name of the question's author
 "body" | Explanation of the question
-"comments" | Comments provided for the question
+"answers_count" | Number of answers present in the question
+"comments_count" | Number of comments present in the question
 "createdtime" | Time of question creation
 "downvotes" | Downvotes given for the question
 "email" | Email of the question's author
@@ -811,10 +816,10 @@ Failure Response
 [
   {
       "_id": "Question ID",
-      "answers": ["List of Answers"],
       "author": "Author Name",
       "body": "Question body",
-      "comments": ["List of Comments"],
+      "answers_count": "Number of Answers",
+      "comments_count": "Number of Comments",
       "createdtime": "Question created time",
       "downvotes": "Number of Downvotes",
       "email": "Author Email",
@@ -834,10 +839,10 @@ Failure Response
 [
   {
       "_id": "61f8501e5a82885c6ef0def8",
-      "answers": [],
       "author": "Owen Shah",
       "body": "I have started to develop a web application with Golang. I have started off with Gin framework. I would like to know if it is a good framework or do you have any suggestions?",
-      "comments": [],
+      "answers_count": 0,
+      "comments_count": 0,
       "createdtime": "2022-01-31T16:09:50.915-05:00",
       "downvotes": 0,
       "email": "owen@ff.com",
@@ -851,10 +856,10 @@ Failure Response
   ,
   {
       "_id": "61fa02d85a82885c6ef0defa",
-      "answers": [],
       "author": "Brian",
       "body": "I have started to develop a web application with Golang. I have started off with Gin framework. I would like to know if it is a good framework or do you have any suggestions?",
-      "comments": [],
+      "answers_count": 0,
+      "comments_count": 0,
       "createdtime": "2022-02-01T23:04:40.305-05:00",
       "downvotes": 0,
       "email": "Brian@ff.com",
@@ -870,10 +875,10 @@ Failure Response
 | Parameter | Explanation |
 --- | ---
 "_id" | ID assigned to the question
-"answers" | Answers provided for the question
 "author" | Name of the question's author
 "body" | Explanation of the question
-"comments" | Comments provided for the question
+"answers_count" | Number of answers present in the question
+"comments_count" | Number of comments present in the question
 "createdtime" | Time of question creation
 "downvotes" | Downvotes given for the question
 "email" | Email of the question's author
@@ -907,10 +912,10 @@ Failure Response
 [
   {
       "_id": "Question ID",
-      "answers": ["List of Answers"],
       "author": "Author Name",
       "body": "Question body",
-      "comments": ["List of Comments"],
+      "answers_count": "Number of Answers",
+      "comments_count": "Number of Comments",
       "createdtime": "Question created time",
       "downvotes": "Number of Downvotes",
       "email": "Author Email",
@@ -930,10 +935,10 @@ Failure Response
 [
   {
       "_id": "61f8501e5a82885c6ef0def8",
-      "answers": [],
       "author": "Owen Shah",
       "body": "I have started to develop a web application with Golang. I have started off with Gin framework. I would like to know if it is a good framework or do you have any suggestions?",
-      "comments": [],
+      "answers_count": 0,
+      "comments_count": 0,
       "createdtime": "2022-01-31T16:09:50.915-05:00",
       "downvotes": 0,
       "email": "owen@ff.com",
@@ -947,10 +952,10 @@ Failure Response
   ,
   {
       "_id": "61fa02d85a82885c6ef0defa",
-      "answers": [],
       "author": "Brian",
       "body": "I have started to develop a web application with Golang. I have started off with Gin framework. I would like to know if it is a good framework or do you have any suggestions?",
-      "comments": [],
+      "answers_count": 0,
+      "comments_count": 0,
       "createdtime": "2022-02-01T23:04:40.305-05:00",
       "downvotes": 0,
       "email": "Brian@ff.com",
@@ -970,10 +975,10 @@ Param: views
 [
   {
       "_id": "61f8501e5a82885c6ef0def8",
-      "answers": [],
       "author": "Owen Shah",
       "body": "I have started to develop a web application with Golang. I have started off with Gin framework. I would like to know if it is a good framework or do you have any suggestions?",
-      "comments": [],
+      "answers_count": 0,
+      "comments_count": 0,
       "createdtime": "2022-01-31T16:09:50.915-05:00",
       "downvotes": 0,
       "email": "owen@ff.com",
@@ -987,10 +992,10 @@ Param: views
   ,
   {
       "_id": "61fa02d85a82885c6ef0defa",
-      "answers": [],
       "author": "Brian",
       "body": "I have started to develop a web application with Golang. I have started off with Gin framework. I would like to know if it is a good framework or do you have any suggestions?",
-      "comments": [],
+      "answers_count": 0,
+      "comments_count": 0,
       "createdtime": "2022-02-01T23:04:40.305-05:00",
       "downvotes": 0,
       "email": "Brian@ff.com",
@@ -1010,10 +1015,10 @@ Param: recent
 [
   {
       "_id": "61fa02d85a82885c6ef0defa",
-      "answers": [],
       "author": "Brian",
       "body": "I have started to develop a web application with Golang. I have started off with Gin framework. I would like to know if it is a good framework or do you have any suggestions?",
-      "comments": [],
+      "answers_count": 0,
+      "comments_count": 0,
       "createdtime": "2022-02-01T23:04:40.305-05:00",
       "downvotes": 0,
       "email": "Brian@ff.com",
@@ -1026,10 +1031,10 @@ Param: recent
   },
   {
       "_id": "61f8501e5a82885c6ef0def8",
-      "answers": [],
       "author": "Owen Shah",
       "body": "I have started to develop a web application with Golang. I have started off with Gin framework. I would like to know if it is a good framework or do you have any suggestions?",
-      "comments": [],
+      "answers_count": 0,
+      "comments_count": 0,
       "createdtime": "2022-01-31T16:09:50.915-05:00",
       "downvotes": 0,
       "email": "owen@ff.com",
@@ -1046,10 +1051,10 @@ Param: recent
 | Parameter | Explanation |
 --- | ---
 "_id" | ID assigned to the question
-"answers" | Answers provided for the question
 "author" | Name of the question's author
 "body" | Explanation of the question
-"comments" | Comments provided for the question
+"answers_count": "Number of Answers",
+"comments_count": "Number of Comments",
 "createdtime" | Time of question creation
 "downvotes" | Downvotes given for the question
 "email" | Email of the question's author
@@ -1379,5 +1384,220 @@ Param: recent
    <b> API Demo </b>
 
    ![](https://github.com/Blackdeathanton/gatorexchange/blob/master/resources/images/backend/%5BGET%5D_GetAllTags.gif)
+
+</div>
+
+<div>
+   <u><h4>DELETE /api/v4/questions/:id/comments/:id</h4></u>
+   
+  <b>Response Body</b>
+
+```json
+  {
+      "_id": "Question ID",
+      "answers": ["List of Answers"],
+      "author": "Author Name",
+      "body": "Question body",
+      "comments": ["List of Comments"],
+      "createdtime": "Question created time",
+      "downvotes": "Number of Downvotes",
+      "email": "Author Email",
+      "tags": ["List of tags"],
+      "title": "Question title",
+      "updatedtime": "Question updated time",
+      "upvotes": "Number of Upvotes",
+      "views": "Number of Question Views"
+  }
+```
+  <b> Sample Response Body </b>
+
+```json 
+  {
+      "_id": "61f8501e5a82885c6ef0def8",
+      "answers": [],
+      "author": "Owen Shah",
+      "body": "I have started to develop a web application with Golang. I have started off with Gin framework. I would like to know if it is a good framework or do you have any suggestions?",
+      "comments": [],
+      "createdtime": "2022-01-31T16:09:50.915-05:00",
+      "downvotes": 0,
+      "email": "owen@ff.com",
+      "id": "61f8501e5a82885c6ef0def7",
+      "tags": ["go", "web-development"],
+      "title": "How good is Gin framework for web development in Golang?",
+      "updatedtime": "2022-01-31T16:09:50.915-05:00",
+      "upvotes": 4,
+      "views": 15
+  }
+```
+
+```json
+{
+    "error": "An unknown error occurred"
+}
+```
+
+| Parameter | Explanation |
+--- | ---
+"_id" | ID assigned to the question
+"answers" | Answers provided for the question
+"author" | Name of the question's author
+"body" | Explanation of the question
+"comments" | Comments provided for the question
+"createdtime" | Time of question creation
+"downvotes" | Downvotes given for the question
+"email" | Email of the question's author
+"tags" | Tags relevant to the question
+"title" | Title of the question
+"updatedtime" | Time of question updation
+"upvotes" | Upvotes given for the question
+"views" | Number of times the question was viewed
+
+   <b> API Demo </b>
+
+
+
+</div>
+
+<div>
+   <u><h4>DELETE /api/v4/questions/:id/answers/:id/comments/:id</h4></u>
+   
+  <b>Response Body</b>
+
+```json
+  {
+      "_id": "Question ID",
+      "answers": ["List of Answers"],
+      "author": "Author Name",
+      "body": "Question body",
+      "comments": ["List of Comments"],
+      "createdtime": "Question created time",
+      "downvotes": "Number of Downvotes",
+      "email": "Author Email",
+      "tags": ["List of tags"],
+      "title": "Question title",
+      "updatedtime": "Question updated time",
+      "upvotes": "Number of Upvotes",
+      "views": "Number of Question Views"
+  }
+```
+  <b> Sample Response Body </b>
+
+```json 
+  {
+      "_id": "61f8501e5a82885c6ef0def8",
+      "answers": 
+      [
+        {
+          "author": "John",
+          "body": "Gin is a web framework written in Go (Golang). It features a martini-like API with performance that is up to 40 times faster thanks to httprouter. If you need performance and good productivity, you will love Gin.",
+          "comments": [],
+          "createdtime": "2022-03-31T21:07:33.712-04:00",
+          "downvotes": 1,
+          "id": "6246505520246471cd2a8cf4",
+          "questionid": "61f8501e5a82885c6ef0def7",
+          "updatedtime": "2022-03-31T21:07:33.712-04:00",
+          "upvotes": 2
+        }
+      ],
+      "author": "Owen Shah",
+      "body": "I have started to develop a web application with Golang. I have started off with Gin framework. I would like to know if it is a good framework or do you have any suggestions?",
+      "comments": [],
+      "createdtime": "2022-01-31T16:09:50.915-05:00",
+      "downvotes": 0,
+      "email": "owen@ff.com",
+      "id": "61f8501e5a82885c6ef0def7",
+      "tags": ["go", "web-development"],
+      "title": "How good is Gin framework for web development in Golang?",
+      "updatedtime": "2022-01-31T16:09:50.915-05:00",
+      "upvotes": 4,
+      "views": 15
+  }
+```
+
+```json
+{
+    "error": "An unknown error occurred"
+}
+```
+
+| Parameter | Explanation |
+--- | ---
+"_id" | ID assigned to the question
+"answers" | Answers provided for the question
+"author" | Name of the question's author
+"body" | Explanation of the question
+"comments" | Comments provided for the question
+"createdtime" | Time of question creation
+"downvotes" | Downvotes given for the question
+"email" | Email of the question's author
+"tags" | Tags relevant to the question
+"title" | Title of the question
+"updatedtime" | Time of question updation
+"upvotes" | Upvotes given for the question
+"views" | Number of times the question was viewed
+
+   <b> API Demo </b>
+
+
+
+</div>
+
+
+<div>
+   <u><h4>GET /api/v4/users/:name</h4></u>
+   
+  <b>Response body</b>
+
+```json
+[
+  {
+      "id": "User Id",
+      "answers": ["List of Answers"],
+      "createdtime": "User created time",
+      "email": "User Email",
+      "firstname": "User's First Name",
+      "lastname": "User's Last Name",
+      "username": "Username",
+      "Questions": ["List of Questions"],
+      "tags": ["List of tags"],
+  }
+]
+```
+
+  <b>Sample Response Body</b>
+
+```json
+{
+    "_id": "61f8501e5a82885c6ef0def8",
+    "answers": [],
+    "author": "Owen Shah",
+    "body": "I have started to develop a web application with Golang. I have started off with Gin framework. I would like to know if it is a good framework or do you have any suggestions?",
+    "comments": [],
+    "createdtime": "2022-01-31T16:09:50.915-05:00",
+    "downvotes": 0,
+    "email": "owen@ff.com",
+    "id": "61f8501e5a82885c6ef0def7",
+    "tags": ["go", "web-development"],
+    "title": "How good is Gin framework for web development in Golang?",
+    "updatedtime": "2022-01-31T16:09:50.915-05:00",
+    "upvotes": 0,
+    "views": 0
+}
+```
+| Parameter | Explanation |
+--- | ---
+"id" | ID of the user
+"answers" | List of Answers provided by the User
+"createdtime" | Time when the user was created
+"email" | User Email
+"firstname" | User's First Name
+"lastname" | User's Last Name
+"username" | Username of the User
+"Questions" | List of Questions asked by the User
+"tags" | List of tags used by the user
+
+  <b>API Demo</b>
+
+
 
 </div>
